@@ -1,0 +1,1026 @@
+/* ------------------------------------------------------------------------- *
+ * Sylva Dark for OBS Studio
+ *
+ * A Style (variant theme) for OBS's own Yami base theme, in the colours of
+ * the Sylva dashboard's dark mode. Built against OBS Studio 33.0.3.
+ *
+ * Install: put this file and the "Sylva" folder next to it in OBS's user
+ * themes folder, restart OBS, then pick Theme "Yami" and Style "Sylva" under
+ * Settings > Appearance. README.md has the folder for each system.
+ *
+ * Because it extends Yami, every widget OBS styles stays covered, and OBS
+ * updates keep working. This file only changes colours, the typeface, a few
+ * shapes, and how focus, selection and "on" look.
+ *
+ * The rules of the look:
+ *   - One background. Docks are drawn with a single 1px hairline, not fills.
+ *   - Colour is kept for meaning. Meters, mute and monitoring keep OBS's
+ *     colours; streaming and recording turn Sylva's deep red while live.
+ *   - Buttons are flat grey keys. "On" is the light ink fill.
+ *   - A field you type in never gets a ring: it lifts a step and shows a
+ *     2px ember line along its bottom. That line is the one Sylva accent.
+ * ------------------------------------------------------------------------- */
+
+@OBSThemeMeta {
+    name: 'Sylva';
+    id: 'com.sylvabot.Yami.Sylva';
+    extends: 'com.obsproject.Yami';
+    author: 'Sylva';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    /* Sylva dark greys, darkest to lightest (Sylva dashboard tokens) */
+    --sy_sunk: #0f1011;
+    --sy_paper: #141516;
+    --sy_raised: #1c1d1f;
+    --sy_bar: #222427;
+    --sy_line: #2a2d30;
+    --sy_bar_hover: #2c2f32;
+    --sy_bar_pressed: #373a3e;
+    --sy_scroll: #46494e;
+    --sy_select: #45494f;
+    --sy_edge: #7d838a;
+    --sy_muted: #9b9fa5;
+    --sy_ink_2: #c7cacd;
+    --sy_ink: #ececed;
+
+    /* The one accent: a focused text field's bottom line */
+    --sy_ember: #ff5c1a;
+
+    /* Live and recording: Sylva's danger fill and the text that sits on it */
+    --sy_armed: #8f1f33;
+    --sy_armed_hover: #a3283e;
+    --sy_on_armed: #faf8f3;
+
+    /* Links: Sylva blue */
+    --sy_link: #9c9cfe;
+
+    --sy_font: 'Stack Sans Text', 'Open Sans', '.AppleSystemUIFont', 'Segoe UI', Helvetica, Arial, 'MS Shell Dlg', sans-serif;
+
+    /* Yami's grey ramp, mapped onto Sylva's */
+    --grey1: var(--sy_edge);
+    --grey2: var(--sy_scroll);
+    --grey3: var(--sy_bar_pressed);
+    --grey4: var(--sy_bar_hover);
+    --grey5: var(--sy_bar);
+    --grey6: var(--sy_raised);
+    --grey7: var(--sy_paper);
+    --grey8: var(--sy_sunk);
+
+    /* One background for the window, the docks and the lists */
+    --bg_window: var(--sy_paper);
+    --bg_base: var(--sy_paper);
+    --bg_preview: var(--sy_sunk);
+
+    /* What is selected is a soft grey pill, as in the dashboard */
+    --primary: var(--sy_bar_hover);
+    --primary_light: var(--sy_bar_pressed);
+    --primary_lighter: var(--sy_ink_2);
+    --primary_dark: var(--sy_bar);
+    --primary_darker: var(--sy_raised);
+
+    --text: var(--sy_ink);
+    --text_light: var(--sy_ink);
+    --text_muted: var(--sy_muted);
+    --text_disabled: #81868d;
+    --text_inactive: var(--sy_ink);
+
+    --highlight_color: var(--sy_ink_2);
+    --separator_hover: var(--sy_edge);
+
+    --border_color: var(--sy_line);
+    --border_radius: 4px;
+    --border_radius_small: 4px;
+    --border_radius_large: 8px;
+
+    /* Fields: paper with a 1px edge line */
+    --input_bg: var(--sy_paper);
+    --input_bg_hover: var(--sy_paper);
+    --input_bg_focus: var(--sy_raised);
+    --input_border: var(--sy_edge);
+    --input_border_hover: var(--sy_muted);
+    --input_border_focus: var(--sy_edge);
+
+    --list_item_bg_selected: var(--sy_bar_hover);
+    --list_item_bg_hover: var(--sy_bar);
+
+    /* Keys: flat grey, no outline */
+    --button_bg: var(--sy_bar);
+    --button_bg_hover: var(--sy_bar_hover);
+    --button_bg_down: var(--sy_bar_pressed);
+    --button_bg_disabled: var(--sy_raised);
+    --button_border: var(--button_bg);
+    --button_border_hover: var(--sy_bar_hover);
+    --button_border_focus: var(--sy_edge);
+
+    --tab_bg: var(--sy_paper);
+    --tab_bg_hover: var(--sy_bar);
+    --tab_bg_down: var(--sy_bar_pressed);
+    --tab_bg_disabled: var(--sy_paper);
+    --tab_border: var(--sy_paper);
+    --tab_border_hover: var(--sy_bar);
+    --tab_border_focus: var(--sy_edge);
+    --tab_border_selected: var(--sy_bar_hover);
+
+    --scrollbar_handle: var(--sy_bar_pressed);
+    --scrollbar_bg: var(--sy_paper);
+    --scrollbar_hover: var(--sy_scroll);
+    --scrollbar_down: var(--sy_edge);
+    --scrollbar_border: var(--sy_scroll);
+
+    /* Qt palette */
+    --palette_light: var(--sy_scroll);
+    --palette_mid: var(--sy_paper);
+    --palette_dark: var(--sy_raised);
+    --palette_highlight: var(--sy_select);
+    --palette_highlightedText: var(--sy_ink);
+    --palette_link: var(--sy_link);
+    --palette_linkVisited: var(--sy_link);
+
+    /* A focused field draws a 2px bottom line in place of its 1px edge, so
+     * its bottom padding gives that pixel back and the text does not move. */
+    --sy_field_pad_focus: calc(var(--input_padding) - 1px);
+}
+
+/* ---------- Type ---------- */
+
+QWidget {
+    font-family: var(--sy_font);
+    selection-background-color: var(--sy_select);
+    selection-color: var(--sy_ink);
+}
+
+/* ---------- Menus and tooltips ---------- */
+
+QMenuBar {
+    border-bottom: 1px solid var(--sy_line);
+}
+
+QMenuBar::item {
+    border-radius: 4px;
+}
+
+QMenuBar::item:selected {
+    background: var(--sy_bar);
+}
+
+QMenu,
+QMenu > QMenu {
+    background-color: var(--sy_raised);
+    border: 1px solid var(--sy_line);
+}
+
+QMenu::item,
+QMenu > QWidget {
+    border: 1px solid transparent;
+}
+
+QMenu::item:selected,
+QMenu > QWidget:selected,
+QMenu::item:hover,
+QMenu::item:selected:hover,
+QMenu::item:focus,
+QMenu::item:selected:focus {
+    background: var(--sy_bar_hover);
+    border-color: var(--sy_bar_hover);
+    color: var(--sy_ink);
+}
+
+QToolTip {
+    background-color: var(--sy_raised);
+    color: var(--sy_ink);
+    border: 1px solid var(--sy_line);
+    padding: 4px 8px;
+}
+
+/* ---------- Lists: the soft grey pill, no outlines ---------- */
+
+QListView::item,
+QListWidget::item {
+    border: 1px solid transparent;
+}
+
+QListView::item:hover,
+QListWidget::item:hover {
+    background: var(--sy_bar);
+    border-color: var(--sy_bar);
+}
+
+QListView::item:selected,
+QListWidget::item:selected,
+QListView::item:selected:hover,
+QListWidget::item:selected:hover {
+    background: var(--sy_bar_hover);
+    border-color: var(--sy_bar_hover);
+    color: var(--sy_ink);
+}
+
+/* Keyboard focus keeps a visible edge */
+QListView::item:focus,
+QListWidget::item:focus,
+QListView::item:selected:focus,
+QListWidget::item:selected:focus {
+    border-color: var(--sy_edge);
+}
+
+QListView QLineEdit,
+QListWidget QLineEdit {
+    background: var(--sy_raised);
+    border: 1px solid var(--sy_edge);
+    border-bottom-color: var(--sy_ember);
+}
+
+QListView QLineEdit:focus,
+QListWidget QLineEdit:focus {
+    border: 1px solid var(--sy_edge);
+    border-bottom-color: var(--sy_ember);
+}
+
+QTableView {
+    gridline-color: var(--sy_line);
+}
+
+QHeaderView::section {
+    background-color: var(--sy_paper);
+    color: var(--sy_muted);
+    border: none;
+    border-bottom: 1px solid var(--sy_line);
+}
+
+/* ---------- Docks: one hairline frame ---------- */
+
+QDockWidget {
+    color: var(--sy_muted);
+}
+
+QDockWidget::title {
+    background-color: var(--sy_paper);
+    border: 1px solid var(--sy_line);
+    border-bottom: 1px solid var(--sy_line);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+OBSDock > QWidget {
+    background: var(--sy_paper);
+    border: 1px solid var(--sy_line);
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+OBSDock QToolBar {
+    border-top: 1px solid var(--sy_line);
+}
+
+OBSDock QToolBar QToolButton {
+    border-radius: 4px;
+}
+
+OBSDock QToolBar QToolButton:hover {
+    background: var(--sy_bar);
+    border-color: var(--sy_bar);
+}
+
+OBSDock QToolBar QToolButton:pressed {
+    background: var(--sy_bar_pressed);
+    border-color: var(--sy_bar_pressed);
+}
+
+OBSDock QToolBar QToolButton:focus {
+    border-color: var(--sy_edge);
+}
+
+OBSDock QToolBar QToolButton:disabled {
+    background: transparent;
+    border-color: transparent;
+}
+
+QMainWindow::separator:hover {
+    border: none;
+    background: var(--sy_line);
+}
+
+OBSBasicStatusBar {
+    background: var(--sy_paper);
+    border-top: 1px solid var(--sy_line);
+}
+
+#contextContainer {
+    background-color: var(--sy_paper);
+    border: 1px solid var(--sy_line);
+}
+
+/* Group boxes sit on the page; a hairline above each one separates them */
+QGroupBox {
+    background: var(--sy_paper);
+    border-top: 1px solid var(--sy_line);
+    border-radius: 0px;
+}
+
+.dialog-frame {
+    background-color: var(--sy_paper);
+}
+
+.frame-notice {
+    background: var(--sy_raised);
+    border: 1px solid var(--sy_line);
+}
+
+/* ---------- Tabs ---------- */
+
+QTabWidget::pane {
+    border: none;
+    border-top: 1px solid var(--sy_line);
+}
+
+QTabBar::tab,
+QTabBar::tab:top,
+QTabBar::tab:bottom {
+    background: transparent;
+    color: var(--sy_muted);
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+QTabBar::tab:hover {
+    background: var(--sy_bar);
+    border-color: var(--sy_bar);
+    color: var(--sy_ink);
+}
+
+QTabBar::tab:selected,
+QTabBar::tab:selected:hover {
+    background: var(--sy_bar_hover);
+    border-color: var(--sy_bar_hover);
+    color: var(--sy_ink);
+}
+
+QTabBar::tab:focus {
+    border-color: var(--sy_edge);
+}
+
+QTabBar QToolButton {
+    background: var(--sy_paper);
+    border-color: var(--sy_paper);
+}
+
+/* ---------- Keys ---------- */
+
+QPushButton:hover,
+QPushButton:pressed,
+QPushButton:pressed:hover {
+    border-color: transparent;
+}
+
+QPushButton:focus {
+    border-color: var(--sy_edge);
+}
+
+QPushButton:disabled {
+    color: var(--text_disabled);
+    border-color: var(--button_bg_disabled);
+}
+
+/* "On" is the ink fill */
+QPushButton:checked,
+QPushButton:checked:focus {
+    background-color: var(--sy_ink);
+    border-color: var(--sy_ink);
+    color: var(--sy_paper);
+}
+
+QPushButton:checked:hover {
+    background-color: var(--sy_ink_2);
+    border-color: var(--sy_ink_2);
+    color: var(--sy_paper);
+}
+
+QPushButton:checked:focus {
+    border-color: var(--sy_edge);
+}
+
+QToolButton,
+.btn-tool,
+QToolButton:hover,
+.btn-tool:hover {
+    border-color: transparent;
+}
+
+QToolButton:focus,
+.btn-tool:focus {
+    border-color: var(--sy_edge);
+}
+
+/* Tool buttons carry light icons, so "on" is a lighter grey, not ink */
+QToolButton:checked,
+.btn-tool:checked,
+QToolButton:checked:hover,
+.btn-tool:checked:hover {
+    background-color: var(--sy_scroll);
+    border-color: var(--sy_scroll);
+}
+
+QToolButton:checked:focus,
+.btn-tool:checked:focus {
+    border-color: var(--sy_ink_2);
+}
+
+QToolButton:disabled,
+.btn-tool:disabled {
+    background-color: transparent;
+}
+
+QPushButton::menu-indicator {
+    right: 4px;
+}
+
+/* The primary button in OBS's own dialogs: the ink key */
+.button-primary,
+.button-primary:focus {
+    background-color: var(--sy_ink);
+    border-color: var(--sy_ink);
+    color: var(--sy_paper);
+}
+
+.button-primary:hover {
+    background-color: var(--sy_ink_2);
+    border-color: var(--sy_ink_2);
+    color: var(--sy_paper);
+}
+
+.button-primary:focus {
+    border-color: var(--sy_edge);
+}
+
+.toolbar-button:hover {
+    background: var(--sy_bar);
+    border-color: var(--sy_bar);
+}
+
+.toolbar-button:focus {
+    border-color: var(--sy_edge);
+}
+
+/* ---------- Controls dock ----------
+ * Virtual camera, replay buffer and Studio Mode turn ink when on.
+ * Streaming and recording turn Sylva's danger fill while live, so the state
+ * that matters most reads as live, never as a brand colour. */
+
+#streamButton:!hover:!pressed.state-active,
+#recordButton:!hover:!pressed.state-active,
+#pauseRecordButton:!hover:!pressed.state-active,
+#replayBufferButton:!hover:!pressed.state-active,
+#virtualCamButton:!hover:!pressed.state-active,
+#modeSwitch:!hover:!pressed.state-active,
+#broadcastButton:!hover:!pressed.state-active,
+#streamButton:hover:!pressed.state-active,
+#recordButton:hover:!pressed.state-active,
+#pauseRecordButton:hover:!pressed.state-active,
+#replayBufferButton:!pressed.state-active,
+#virtualCamButton:!pressed.state-active,
+#modeSwitch:hover:!pressed.state-active,
+#broadcastButton:hover:!pressed.state-active {
+    background: var(--sy_ink);
+    border-color: var(--sy_ink);
+    color: var(--sy_paper);
+}
+
+#replayBufferButton:hover:!pressed.state-active,
+#virtualCamButton:hover:!pressed.state-active,
+#modeSwitch:hover:!pressed.state-active {
+    background: var(--sy_ink_2);
+    border-color: var(--sy_ink_2);
+    color: var(--sy_paper);
+}
+
+#streamButton:!hover:!pressed.state-active,
+#recordButton:!hover:!pressed.state-active,
+#pauseRecordButton:!hover:!pressed.state-active,
+#broadcastButton:!hover:!pressed.state-active {
+    background: var(--sy_armed);
+    border-color: var(--sy_armed);
+    color: var(--sy_on_armed);
+}
+
+#streamButton:hover:!pressed.state-active,
+#recordButton:hover:!pressed.state-active,
+#pauseRecordButton:hover:!pressed.state-active,
+#broadcastButton:hover:!pressed.state-active {
+    background: var(--sy_armed_hover);
+    border-color: var(--sy_armed_hover);
+    color: var(--sy_on_armed);
+}
+
+/* ---------- Fields ---------- */
+
+/* Text edits are frames, and Yami's [frameShape] rule outranks a bare type
+ * selector, so they also get :enabled to keep their outline */
+QLineEdit,
+QTextEdit,
+QTextEdit:enabled,
+QPlainTextEdit,
+QPlainTextEdit:enabled,
+QSpinBox,
+QDoubleSpinBox,
+QComboBox:editable {
+    background-color: var(--sy_paper);
+    border: 1px solid var(--sy_edge);
+}
+
+QLineEdit:hover,
+QTextEdit:hover,
+QPlainTextEdit:hover,
+QSpinBox:hover,
+QDoubleSpinBox:hover,
+QComboBox:editable:hover {
+    background-color: var(--sy_paper);
+    border-color: var(--sy_muted);
+}
+
+/* Focus: lift to raised and draw the 2px ember line, never a ring */
+QLineEdit:focus,
+QTextEdit:focus,
+QPlainTextEdit:focus,
+QSpinBox:focus,
+QDoubleSpinBox:focus,
+QComboBox:editable:focus,
+QComboBox:editable:on {
+    background-color: var(--sy_raised);
+    border: 1px solid var(--sy_edge);
+    border-bottom: 2px solid var(--sy_ember);
+    padding-bottom: var(--sy_field_pad_focus);
+}
+
+QLineEdit:read-only,
+QLineEdit:read-only:hover,
+QLineEdit:read-only:focus {
+    background-color: var(--sy_raised);
+    border: 1px solid var(--sy_raised);
+    padding-bottom: var(--input_padding);
+}
+
+QLineEdit:disabled,
+QTextEdit:disabled,
+QPlainTextEdit:disabled,
+QSpinBox:disabled,
+QDoubleSpinBox:disabled {
+    background-color: var(--sy_raised);
+    border-color: var(--sy_line);
+}
+
+QTextEdit:!editable,
+QTextEdit:!editable:hover,
+QTextEdit:!editable:focus {
+    background-color: var(--sy_raised);
+    border: 1px solid var(--sy_raised);
+    padding-bottom: var(--input_padding);
+}
+
+QSpinBox::up-button,
+QDoubleSpinBox::up-button,
+QSpinBox::down-button,
+QDoubleSpinBox::down-button {
+    border-left: 1px solid var(--sy_line);
+}
+
+QSpinBox::down-button,
+QDoubleSpinBox::down-button {
+    border-top: 1px solid var(--sy_line);
+}
+
+QSpinBox::up-button:disabled,
+QSpinBox::up-button:off,
+QSpinBox::down-button:disabled,
+QSpinBox::down-button:off,
+QDoubleSpinBox::up-button:disabled,
+QDoubleSpinBox::up-button:off,
+QDoubleSpinBox::down-button:disabled,
+QDoubleSpinBox::down-button:off {
+    background-color: transparent;
+}
+
+/* ---------- Dropdowns: a grey key, like the dashboard's ---------- */
+
+QComboBox,
+QDateTimeEdit {
+    background-color: var(--sy_bar);
+    border: 1px solid var(--sy_bar);
+}
+
+QComboBox:hover,
+QDateTimeEdit:hover {
+    background-color: var(--sy_bar_hover);
+    border-color: var(--sy_bar_hover);
+}
+
+QComboBox:focus,
+QDateTimeEdit:focus {
+    border-color: var(--sy_edge);
+}
+
+QComboBox:on,
+QDateTimeEdit:on {
+    background-color: var(--sy_bar_hover);
+    border-color: var(--sy_bar_hover);
+}
+
+QComboBox:disabled,
+QDateTimeEdit:disabled {
+    background-color: var(--sy_raised);
+    border-color: var(--sy_raised);
+}
+
+QComboBox::drop-down,
+QDateTimeEdit::drop-down {
+    border-left: none;
+}
+
+QComboBox QAbstractItemView {
+    background-color: var(--sy_raised);
+    border: 1px solid var(--sy_line);
+}
+
+QComboBox QAbstractItemView::item:selected,
+QComboBox QAbstractItemView::item:hover {
+    background-color: var(--sy_bar_hover);
+    color: var(--sy_ink);
+}
+
+/* ---------- Checkboxes ---------- */
+
+QCheckBox::indicator:unchecked,
+QGroupBox::indicator:unchecked,
+QTableView::indicator:unchecked {
+    image: url(theme:Sylva/checkbox_unchecked.svg);
+}
+
+QCheckBox::indicator:unchecked:hover,
+QGroupBox::indicator:unchecked:hover,
+QTableView::indicator:unchecked:hover,
+QCheckBox::indicator:unchecked:focus,
+QGroupBox::indicator:unchecked:focus {
+    image: url(theme:Sylva/checkbox_unchecked_focus.svg);
+}
+
+QCheckBox::indicator:checked,
+QGroupBox::indicator:checked,
+QTableView::indicator:checked {
+    image: url(theme:Sylva/checkbox_checked.svg);
+}
+
+QCheckBox::indicator:checked:hover,
+QGroupBox::indicator:checked:hover,
+QTableView::indicator:checked:hover,
+QCheckBox::indicator:checked:focus,
+QGroupBox::indicator:checked:focus {
+    image: url(theme:Sylva/checkbox_checked_focus.svg);
+}
+
+QCheckBox::indicator:checked:disabled,
+QGroupBox::indicator:checked:disabled,
+QTableView::indicator:checked:disabled {
+    image: url(theme:Sylva/checkbox_checked_disabled.svg);
+}
+
+QCheckBox::indicator:unchecked:disabled,
+QGroupBox::indicator:unchecked:disabled,
+QTableView::indicator:unchecked:disabled {
+    image: url(theme:Sylva/checkbox_unchecked_disabled.svg);
+}
+
+/* Radio buttons: drawn here so they read on the dark background on every platform */
+QRadioButton::indicator {
+    width: var(--icon_base);
+    height: var(--icon_base);
+    margin-right: var(--spacing_large);
+}
+
+QRadioButton::indicator:unchecked {
+    image: url(theme:Sylva/radio_unchecked.svg);
+}
+
+QRadioButton::indicator:unchecked:hover,
+QRadioButton::indicator:unchecked:focus {
+    image: url(theme:Sylva/radio_unchecked_focus.svg);
+}
+
+QRadioButton::indicator:unchecked:disabled {
+    image: url(theme:Sylva/radio_unchecked_disabled.svg);
+}
+
+QRadioButton::indicator:checked {
+    image: url(theme:Sylva/radio_checked.svg);
+}
+
+QRadioButton::indicator:checked:hover,
+QRadioButton::indicator:checked:focus {
+    image: url(theme:Sylva/radio_checked_focus.svg);
+}
+
+QRadioButton::indicator:checked:disabled {
+    image: url(theme:Sylva/radio_checked_disabled.svg);
+}
+
+idian--CheckBox.keyFocus::indicator,
+idian--Row.hover > idian--CheckBox.row-buddy::indicator {
+    image: url(theme:Sylva/checkbox_unchecked_focus.svg);
+}
+
+idian--CheckBox.keyFocus.checked::indicator,
+idian--Row.hover > idian--CheckBox.row-buddy.checked::indicator {
+    image: url(theme:Sylva/checkbox_checked_focus.svg);
+}
+
+.checkbox-icon:hover {
+    border-color: transparent;
+    background: var(--sy_bar);
+}
+
+.checkbox-icon:focus {
+    border-color: var(--sy_edge);
+}
+
+/* ---------- Sliders, progress, switches ---------- */
+
+QSlider::groove {
+    background-color: var(--sy_bar_pressed);
+}
+
+QSlider::sub-page:horizontal,
+QSlider::add-page:vertical,
+.slider-tbar::sub-page:horizontal {
+    background-color: var(--sy_ink_2);
+}
+
+QSlider::sub-page:horizontal:disabled,
+QSlider::add-page:vertical:disabled {
+    background-color: var(--sy_bar_pressed);
+}
+
+QSlider::add-page:horizontal:disabled,
+QSlider::sub-page:vertical:disabled {
+    background-color: var(--sy_bar);
+}
+
+QSlider::handle {
+    background-color: var(--sy_ink);
+    border-radius: 5px;
+}
+
+QSlider::handle:hover,
+QSlider::handle:pressed {
+    background-color: #ffffff;
+}
+
+QSlider::handle:disabled {
+    background-color: var(--sy_edge);
+}
+
+.slider-tbar::handle {
+    border-radius: 4px;
+}
+
+#hVolumeWidgets VolumeControl QSlider::groove:horizontal,
+#vVolumeWidgets VolumeControl QSlider::groove:vertical {
+    background: var(--sy_bar_pressed);
+}
+
+#stackedMixerArea VolumeControl.volume-hidden QSlider::groove,
+#stackedMixerArea VolumeControl.volume-inactive QSlider::groove {
+    background: var(--sy_bar);
+}
+
+QProgressBar {
+    background: var(--sy_bar);
+    border: none;
+    border-radius: 4px;
+    color: var(--sy_ink);
+}
+
+QProgressBar::chunk {
+    background: var(--sy_ink_2);
+    border: none;
+    border-radius: 4px;
+}
+
+idian--ToggleSwitch {
+    qproperty-background: var(--sy_bar_pressed);
+    qproperty-background_hover: var(--sy_scroll);
+    qproperty-background_checked: var(--sy_edge);
+    qproperty-background_checked_hover: var(--sy_muted);
+    qproperty-handleColor: var(--sy_ink);
+}
+
+idian--ToggleSwitch.hover {
+    border-color: transparent;
+}
+
+idian--ToggleSwitch.checked.hover {
+    border-color: transparent;
+}
+
+idian--CollapsibleGroup idian--RowList idian--ToggleSwitch {
+    qproperty-background: var(--sy_bar_pressed);
+    qproperty-background_hover: var(--sy_scroll);
+}
+
+/* ---------- Scrollbars: a thin grey handle, no track ---------- */
+
+QScrollBar {
+    background-color: transparent;
+    border: none;
+}
+
+QScrollBar::handle,
+QScrollBar::handle:hover,
+QScrollBar::handle:pressed {
+    border: none;
+    border-radius: 4px;
+}
+
+OBSDock QScrollBar:horizontal {
+    border-top: none;
+}
+
+OBSDock QScrollBar:vertical {
+    border-left: none;
+}
+
+OBSDock QListWidget::corner {
+    border: none;
+}
+
+/* ---------- Audio mixer ---------- */
+
+VolumeControl.volume-inactive,
+VolumeControl.volume-inactive VolumeMeter {
+    background: var(--sy_paper);
+}
+
+VolumeMeter {
+    qproperty-majorTickColor: var(--sy_muted);
+    qproperty-minorTickColor: var(--sy_bar_pressed);
+}
+
+VolumeName:hover {
+    background: var(--sy_bar);
+    border-color: var(--sy_bar);
+}
+
+VolumeName:focus {
+    border-color: var(--sy_edge);
+}
+
+/* Mixer group labels: neutral, except where OBS's colour means something
+ * (hidden, unassigned, preview), which keep OBS's hues */
+VolumeControl .mixer-category {
+    background: var(--sy_bar);
+    color: var(--sy_muted);
+}
+
+VolumeControl.volume-pinned .mixer-category {
+    background: var(--sy_bar_hover);
+    color: var(--sy_ink);
+}
+
+VolumeControl.volume-inactive .mixer-category {
+    background: var(--sy_raised);
+    color: var(--sy_muted);
+}
+
+.toggle-hidden:checked {
+    background: var(--sy_ink);
+    border-color: var(--sy_ink);
+    color: var(--sy_paper);
+}
+
+.btn-mute:hover,
+.btn-monitor:hover {
+    background-color: var(--sy_bar);
+}
+
+/* ---------- Preview, scenes, sources ---------- */
+
+#previewXContainer,
+#previewScalingMode,
+#previewXScrollBar,
+#previewYScrollBar {
+    border-color: var(--sy_line);
+}
+
+.list-grid SceneTree::item {
+    background-color: var(--sy_bar);
+}
+
+.list-grid SceneTree::item:hover,
+.list-grid SceneTree::item:selected:hover {
+    background-color: var(--sy_bar_hover);
+}
+
+.list-grid SceneTree::item:selected,
+.list-grid SceneTree::item:checked {
+    background-color: var(--sy_bar_pressed);
+}
+
+SourceSelectButton {
+    background: var(--sy_bar);
+    border: 1px solid var(--sy_bar);
+}
+
+SourceSelectButton #thumbnail {
+    background: var(--sy_sunk);
+}
+
+SourceSelectButton:hover {
+    background-color: var(--sy_bar_hover);
+    border-color: var(--sy_bar_hover);
+}
+
+SourceSelectButton:checked,
+SourceSelectButton:checked:hover {
+    background-color: var(--sy_bar_pressed);
+    border-color: var(--sy_ink_2);
+}
+
+SourceSelectButton:focus,
+SourceSelectButton:checked:focus {
+    border-color: var(--sy_ink_2);
+}
+
+.btn-create-new {
+    border: 1px dashed var(--sy_edge);
+}
+
+.btn-create-new:hover {
+    background: var(--sy_bar);
+}
+
+/* ---------- Text ---------- */
+
+/* Yami tints "bright" text with its accent; here it is full ink */
+.text-bright,
+.bg-secondary.text-secondary {
+    color: var(--sy_ink);
+}
+
+/* ---------- Rows (newer OBS dialogs) ---------- */
+
+idian--Row {
+    background: var(--sy_raised);
+    border-color: var(--sy_line);
+}
+
+idian--Row.cursor-pointer.hover {
+    background: var(--sy_bar);
+    border-color: var(--sy_bar);
+}
+
+idian--CollapsibleGroup idian--RowList idian--Row {
+    background-color: var(--sy_paper);
+}
+
+idian--CollapsibleGroup idian--RowList {
+    border-color: var(--sy_line);
+}
+
+idian--InlineButton:hover,
+idian--Row.hover idian--InlineButton.row-buddy {
+    border-color: transparent;
+}
+
+/* ---------- Alignment picker ---------- */
+
+AlignmentSelector {
+    border-color: var(--sy_edge);
+    border-radius: 4px;
+}
+
+AlignmentSelector::indicator:checked {
+    background: var(--sy_ink_2);
+}
+
+AlignmentSelector::indicator:checked:focus {
+    background: var(--sy_ink);
+}
+
+/* ---------- Calendar ---------- */
+
+QDateTimeEdit:on {
+    background-color: var(--sy_bar_hover);
+}
+
+QCalendarWidget QWidget {
+    alternate-background-color: var(--sy_raised);
+}
+
+/* ---------- YouTube events list ---------- */
+
+#ytEventList .row-selected {
+    background-color: var(--sy_bar_hover);
+}
+
+#ytEventList .row-selected:hover {
+    background-color: var(--sy_bar_pressed);
+}
