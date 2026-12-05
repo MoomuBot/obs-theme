@@ -1,8 +1,8 @@
-# Sylva Dark for OBS Studio
+# Moomu Dark for OBS Studio
 
-A dark theme for OBS Studio in Sylva's look: the neutral greys of the Sylva dashboard, hairline frames around each dock, soft grey highlights for what is selected, and one ember line under the field you are typing in.
+A dark theme for OBS Studio in Moomu's look: the neutral greys of the Moomu dashboard, hairline frames around each dock, soft grey highlights for what is selected, and one ember line under the field you are typing in.
 
-![Sylva Dark in OBS Studio 33](screenshots/01-main-window.png)
+![Moomu Dark in OBS Studio 33](screenshots/01-main-window.png)
 
 It is a Style for OBS's built-in Yami theme, so every window and control OBS draws is covered, and OBS updates that change Yami carry through.
 
@@ -10,9 +10,9 @@ Built and tested on OBS Studio 33.0.3, the current release. Older versions have 
 
 ## What's in the folder
 
-- `Sylva.ovt`: the theme.
-- `Sylva/`: the checkbox and radio button images the theme uses. Keep this folder next to `Sylva.ovt`.
-- `fonts/`: Stack Sans Text, Sylva's typeface (optional, see below), with its licence.
+- `Moomu.ovt`: the theme.
+- `Moomu/`: the checkbox and radio button images the theme uses. Keep this folder next to `Moomu.ovt`.
+- `fonts/`: Stack Sans Text, Moomu's typeface (optional, see below), with its licence.
 - `screenshots/`: how it looks.
 
 ## Install
@@ -23,18 +23,20 @@ Built and tested on OBS Studio 33.0.3, the current release. Older versions have 
    - **macOS:** in Finder, choose Go > Go to Folder and paste `~/Library/Application Support/obs-studio/themes`.
    - **Linux:** `~/.config/obs-studio/themes`
    - **Linux, Flatpak:** `~/.var/app/com.obsproject.Studio/config/obs-studio/themes`
-3. Copy `Sylva.ovt` and the `Sylva` folder into it. The folder should then hold:
+3. Copy `Moomu.ovt` and the `Moomu` folder into it. The folder should then hold:
 
    ```
    themes/
-     Sylva.ovt
-     Sylva/
+     Moomu.ovt
+     Moomu/
        checkbox_checked.svg
        ...
    ```
 
 4. Start OBS and open **Settings > Appearance**.
-5. Set **Theme** to **Yami** and **Style** to **Sylva**, then press **Apply**.
+5. Set **Theme** to **Yami** and **Style** to **Moomu**, then press **Apply**.
+
+Coming from Sylva Dark (this theme's old name)? Delete `Sylva.ovt` and the `Sylva` folder from the themes folder, copy in the new files, and pick Style **Moomu**. OBS goes back to plain Yami until you do.
 
 ## The font (optional)
 
@@ -60,7 +62,7 @@ Text meets WCAG AA contrast (4.5:1) on the backgrounds the theme sets, greyed-ou
 
 ## Switch back or remove
 
-Set **Theme** back to **Yami** with Style **Default** in Settings > Appearance. To remove it, delete `Sylva.ovt` and the `Sylva` folder from the themes folder.
+Set **Theme** back to **Yami** with Style **Default** in Settings > Appearance. To remove it, delete `Moomu.ovt` and the `Moomu` folder from the themes folder.
 
 ## Testing
 
