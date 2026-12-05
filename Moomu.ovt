@@ -1,11 +1,11 @@
 /* ------------------------------------------------------------------------- *
- * Sylva Dark for OBS Studio
+ * Moomu Dark for OBS Studio
  *
  * A Style (variant theme) for OBS's own Yami base theme, in the colours of
- * the Sylva dashboard's dark mode. Built against OBS Studio 33.0.3.
+ * the Moomu dashboard's dark mode. Built against OBS Studio 33.0.3.
  *
- * Install: put this file and the "Sylva" folder next to it in OBS's user
- * themes folder, restart OBS, then pick Theme "Yami" and Style "Sylva" under
+ * Install: put this file and the "Moomu" folder next to it in OBS's user
+ * themes folder, restart OBS, then pick Theme "Yami" and Style "Moomu" under
  * Settings > Appearance. README.md has the folder for each system.
  *
  * Because it extends Yami, every widget OBS styles stays covered, and OBS
@@ -15,22 +15,22 @@
  * The rules of the look:
  *   - One background. Docks are drawn with a single 1px hairline, not fills.
  *   - Colour is kept for meaning. Meters, mute and monitoring keep OBS's
- *     colours; streaming and recording turn Sylva's deep red while live.
+ *     colours; streaming and recording turn Moomu's deep red while live.
  *   - Buttons are flat grey keys. "On" is the light ink fill.
  *   - A field you type in never gets a ring: it lifts a step and shows a
- *     2px ember line along its bottom. That line is the one Sylva accent.
+ *     2px ember line along its bottom. That line is the one Moomu accent.
  * ------------------------------------------------------------------------- */
 
 @OBSThemeMeta {
-    name: 'Sylva';
-    id: 'com.sylvabot.Yami.Sylva';
+    name: 'Moomu';
+    id: 'com.moomu.Yami.Moomu';
     extends: 'com.obsproject.Yami';
-    author: 'Sylva';
+    author: 'Moomu';
     dark: 'true';
 }
 
 @OBSThemeVars {
-    /* Sylva dark greys, darkest to lightest (Sylva dashboard tokens) */
+    /* Moomu dark greys, darkest to lightest (Moomu dashboard tokens) */
     --sy_sunk: #0f1011;
     --sy_paper: #141516;
     --sy_raised: #1c1d1f;
@@ -48,17 +48,17 @@
     /* The one accent: a focused text field's bottom line */
     --sy_ember: #ff5c1a;
 
-    /* Live and recording: Sylva's danger fill and the text that sits on it */
+    /* Live and recording: Moomu's danger fill and the text that sits on it */
     --sy_armed: #8f1f33;
     --sy_armed_hover: #a3283e;
     --sy_on_armed: #faf8f3;
 
-    /* Links: Sylva blue */
+    /* Links: Moomu blue */
     --sy_link: #9c9cfe;
 
     --sy_font: 'Stack Sans Text', 'Open Sans', '.AppleSystemUIFont', 'Segoe UI', Helvetica, Arial, 'MS Shell Dlg', sans-serif;
 
-    /* Yami's grey ramp, mapped onto Sylva's */
+    /* Yami's grey ramp, mapped onto Moomu's */
     --grey1: var(--sy_edge);
     --grey2: var(--sy_scroll);
     --grey3: var(--sy_bar_pressed);
@@ -465,7 +465,7 @@ QPushButton::menu-indicator {
 
 /* ---------- Controls dock ----------
  * Virtual camera, replay buffer and Studio Mode turn ink when on.
- * Streaming and recording turn Sylva's danger fill while live, so the state
+ * Streaming and recording turn Moomu's danger fill while live, so the state
  * that matters most reads as live, never as a brand colour. */
 
 #streamButton:!hover:!pressed.state-active,
@@ -653,7 +653,7 @@ QComboBox QAbstractItemView::item:hover {
 QCheckBox::indicator:unchecked,
 QGroupBox::indicator:unchecked,
 QTableView::indicator:unchecked {
-    image: url(theme:Sylva/checkbox_unchecked.svg);
+    image: url(theme:Moomu/checkbox_unchecked.svg);
 }
 
 QCheckBox::indicator:unchecked:hover,
@@ -661,13 +661,13 @@ QGroupBox::indicator:unchecked:hover,
 QTableView::indicator:unchecked:hover,
 QCheckBox::indicator:unchecked:focus,
 QGroupBox::indicator:unchecked:focus {
-    image: url(theme:Sylva/checkbox_unchecked_focus.svg);
+    image: url(theme:Moomu/checkbox_unchecked_focus.svg);
 }
 
 QCheckBox::indicator:checked,
 QGroupBox::indicator:checked,
 QTableView::indicator:checked {
-    image: url(theme:Sylva/checkbox_checked.svg);
+    image: url(theme:Moomu/checkbox_checked.svg);
 }
 
 QCheckBox::indicator:checked:hover,
@@ -675,19 +675,19 @@ QGroupBox::indicator:checked:hover,
 QTableView::indicator:checked:hover,
 QCheckBox::indicator:checked:focus,
 QGroupBox::indicator:checked:focus {
-    image: url(theme:Sylva/checkbox_checked_focus.svg);
+    image: url(theme:Moomu/checkbox_checked_focus.svg);
 }
 
 QCheckBox::indicator:checked:disabled,
 QGroupBox::indicator:checked:disabled,
 QTableView::indicator:checked:disabled {
-    image: url(theme:Sylva/checkbox_checked_disabled.svg);
+    image: url(theme:Moomu/checkbox_checked_disabled.svg);
 }
 
 QCheckBox::indicator:unchecked:disabled,
 QGroupBox::indicator:unchecked:disabled,
 QTableView::indicator:unchecked:disabled {
-    image: url(theme:Sylva/checkbox_unchecked_disabled.svg);
+    image: url(theme:Moomu/checkbox_unchecked_disabled.svg);
 }
 
 /* Radio buttons: drawn here so they read on the dark background on every platform */
@@ -698,39 +698,39 @@ QRadioButton::indicator {
 }
 
 QRadioButton::indicator:unchecked {
-    image: url(theme:Sylva/radio_unchecked.svg);
+    image: url(theme:Moomu/radio_unchecked.svg);
 }
 
 QRadioButton::indicator:unchecked:hover,
 QRadioButton::indicator:unchecked:focus {
-    image: url(theme:Sylva/radio_unchecked_focus.svg);
+    image: url(theme:Moomu/radio_unchecked_focus.svg);
 }
 
 QRadioButton::indicator:unchecked:disabled {
-    image: url(theme:Sylva/radio_unchecked_disabled.svg);
+    image: url(theme:Moomu/radio_unchecked_disabled.svg);
 }
 
 QRadioButton::indicator:checked {
-    image: url(theme:Sylva/radio_checked.svg);
+    image: url(theme:Moomu/radio_checked.svg);
 }
 
 QRadioButton::indicator:checked:hover,
 QRadioButton::indicator:checked:focus {
-    image: url(theme:Sylva/radio_checked_focus.svg);
+    image: url(theme:Moomu/radio_checked_focus.svg);
 }
 
 QRadioButton::indicator:checked:disabled {
-    image: url(theme:Sylva/radio_checked_disabled.svg);
+    image: url(theme:Moomu/radio_checked_disabled.svg);
 }
 
 idian--CheckBox.keyFocus::indicator,
 idian--Row.hover > idian--CheckBox.row-buddy::indicator {
-    image: url(theme:Sylva/checkbox_unchecked_focus.svg);
+    image: url(theme:Moomu/checkbox_unchecked_focus.svg);
 }
 
 idian--CheckBox.keyFocus.checked::indicator,
 idian--Row.hover > idian--CheckBox.row-buddy.checked::indicator {
-    image: url(theme:Sylva/checkbox_checked_focus.svg);
+    image: url(theme:Moomu/checkbox_checked_focus.svg);
 }
 
 .checkbox-icon:hover {
